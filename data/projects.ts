@@ -131,6 +131,10 @@ export const projects: Project[] = [
         label: "Repository",
         href: "https://github.com/Kerob-Gebru/kerob-portfolio-3D",
       },
+      {
+        label: "Live app",
+        href: "https://kerob-portfolio-3d.onrender.com/",
+      },
     ],
   },
   {
