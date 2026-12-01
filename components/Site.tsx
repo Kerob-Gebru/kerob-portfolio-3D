@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { About } from "./About";
 import { Footer, Header } from "./Chrome";
 import { Contact } from "./Contact";
+import { GitHubActivity } from "./GitHubActivity";
 import { Hero } from "./Hero";
 import { Projects } from "./Projects";
 import { Stack } from "./Stack";
@@ -30,6 +31,7 @@ export default function Site() {
         <Timeline />
         <Stack />
         <Projects />
+        <GitHubActivity />
         <Contact />
       </main>
       <Footer />

@@ -11,12 +11,14 @@ import { onFrame } from "@/lib/scroll";
  * rest dim back, and each frame's artwork drifts against it as it passes.
  */
 
-const SECTION_VH = 340;
+const SECTION_VH = 420;
 
 const ART = [
   "radial-gradient(80% 60% at 30% 20%, rgba(53,208,192,0.30), transparent 70%), linear-gradient(160deg,#0f1624,#070a12)",
   "radial-gradient(80% 60% at 70% 25%, rgba(217,142,74,0.28), transparent 70%), linear-gradient(160deg,#141a26,#070a12)",
   "radial-gradient(80% 60% at 40% 70%, rgba(53,208,192,0.24), transparent 70%), linear-gradient(200deg,#101826,#06080e)",
+  "radial-gradient(80% 60% at 65% 35%, rgba(242,230,201,0.22), rgba(217,142,74,0.14) 50%, transparent 75%), linear-gradient(170deg,#141923,#06080e)",
+  "radial-gradient(80% 60% at 30% 65%, rgba(53,208,192,0.28), rgba(217,142,74,0.12) 55%, transparent 75%), linear-gradient(190deg,#0e1724,#06080e)",
   "radial-gradient(80% 60% at 60% 30%, rgba(217,142,74,0.34), rgba(53,208,192,0.10) 55%, transparent 75%), linear-gradient(180deg,#161b27,#06080e)",
 ];
 
@@ -61,7 +63,7 @@ export function Timeline() {
         }
       });
       barRef.current!.style.transform = `scaleX(${k})`;
-      countRef.current!.textContent = `0${nearest + 1}`;
+      countRef.current!.textContent = String(nearest + 1).padStart(2, "0");
     });
   }, []);
 
@@ -79,7 +81,7 @@ export function Timeline() {
               <span ref={countRef} className="text-white">
                 01
               </span>{" "}
-              / 0{log.length}
+              / {String(log.length).padStart(2, "0")}
             </span>
             <span className="relative h-px w-32 bg-white/15">
               <span ref={barRef} className="absolute inset-0 origin-left bg-signal" style={{ transform: "scaleX(0)" }} />
@@ -117,11 +119,11 @@ export function Timeline() {
                     {entry.tag}
                   </span>
                   <span aria-hidden="true" className="absolute bottom-3 left-4 font-display text-[3.25rem] leading-none text-white/80">
-                    0{i + 1}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <figcaption className="mt-4 flex gap-4">
-                  <span className="font-mono text-label text-signal">0{i + 1}</span>
+                  <span className="font-mono text-label text-signal">{String(i + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="block font-display text-[0.9375rem] tracking-[0.08em] text-white uppercase">{entry.title}</span>
                     <span className="mt-1 block font-mono text-[0.6875rem] tracking-[0.08em] text-ember uppercase">{entry.sub}</span>
