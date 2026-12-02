@@ -559,7 +559,7 @@ export function GitHubActivity() {
             )}
 
             <p className="font-mono text-[0.6875rem] text-regolith/45 tabular-nums">
-              Synced from GitHub REST & contribution feed · {SHORT_DATE.format(new Date(data.fetchedAt))}
+              Synced from GitHub & contribution feed · {SHORT_DATE.format(new Date(data.fetchedAt))}
             </p>
           </div>
         )}
